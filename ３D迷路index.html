@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,31 +8,31 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
-        
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
             background: #000;
             font-family: 'Orbitron', monospace;
             overflow: hidden;
             color: #00ffff;
         }
-        
+
         #gameContainer {
             position: relative;
             width: 100vw;
             height: 100vh;
         }
-        
+
         #gameCanvas {
             display: block;
             background: radial-gradient(circle, #001133 0%, #000000 100%);
         }
-        
+
         .ui-panel {
             position: absolute;
             background: rgba(0, 64, 170, 0.2);
@@ -41,40 +42,40 @@
             backdrop-filter: blur(5px);
             box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
         }
-        
+
         .ui-panel h3 {
             color: #00ffff;
             text-shadow: 0 0 10px #00ffff;
             margin-bottom: 10px;
             font-size: 14px;
         }
-        
+
         .ui-panel p {
             color: #ffffff;
             font-size: 12px;
             margin: 5px 0;
             text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
         }
-        
+
         #topLeftPanel {
             top: 20px;
             left: 20px;
             width: 250px;
         }
-        
+
         #topRightPanel {
             top: 20px;
             right: 20px;
             width: 280px;
         }
-        
+
         #miniMapPanel {
             bottom: 20px;
             right: 20px;
             width: 200px;
             height: 200px;
         }
-        
+
         #miniMap {
             width: 170px;
             height: 170px;
@@ -83,7 +84,7 @@
             margin-top: 10px;
             position: relative;
         }
-        
+
         .weapon-item {
             background: rgba(0, 255, 255, 0.1);
             border: 1px solid #0080ff;
@@ -93,32 +94,37 @@
             display: flex;
             justify-content: space-between;
         }
-        
+
         .weapon-name {
             color: #00bfff;
         }
-        
+
         .weapon-count {
             color: #ffffff;
             font-weight: bold;
         }
-        
+
         .glow-effect {
             animation: glow 2s ease-in-out infinite alternate;
         }
-        
+
         @keyframes glow {
-            from { text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff; }
-            to { text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff; }
+            from {
+                text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff;
+            }
+
+            to {
+                text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff;
+            }
         }
-        
+
         .status-bar {
             background: linear-gradient(90deg, #0080ff, #00bfff);
             height: 4px;
             border-radius: 2px;
             margin: 5px 0;
         }
-        
+
         #instructions {
             position: absolute;
             bottom: 20px;
@@ -144,17 +150,20 @@
             z-index: 2000;
             text-align: center;
         }
+
         #startOverlay .title {
             font-size: 48px;
             color: #00ffff;
             text-shadow: 0 0 12px #00ffff, 0 0 30px #0080ff;
             letter-spacing: 2px;
         }
+
         #startOverlay .subtitle {
             font-size: 16px;
             color: #bfefff;
             opacity: 0.9;
         }
+
         #startOverlay .start-btn {
             margin-top: 8px;
             padding: 14px 28px;
@@ -167,11 +176,18 @@
             cursor: pointer;
             box-shadow: 0 0 20px rgba(0, 255, 255, 0.35);
         }
-        #startOverlay .choices { display: flex; gap: 16px; margin-top: 6px; }
+
+        #startOverlay .choices {
+            display: flex;
+            gap: 16px;
+            margin-top: 6px;
+        }
+
         #startOverlay .start-btn.secondary {
             background: linear-gradient(45deg, #00ffaa, #00ccff);
             border-color: #00ffaa;
         }
+
         #startOverlay .hint {
             margin-top: 6px;
             font-size: 12px;
@@ -180,6 +196,7 @@
         }
     </style>
 </head>
+
 <body>
     <div id="gameContainer">
         <canvas id="gameCanvas"></canvas>
@@ -194,16 +211,17 @@
             </div>
             <div class="hint">キーボード選択後はキャンバスをクリックでマウスロック</div>
         </div>
-        
+
         <!-- Top Left Panel - Stage Info -->
         <div id="topLeftPanel" class="ui-panel">
             <h3 class="glow-effect">ステージ情報</h3>
-            <p><span style="color: #00ffff;">レベル<span id="currentLevel">1</span>:</span> <span id="levelName">入門の迷宮</span></p>
+            <p><span style="color: #00ffff;">レベル<span id="currentLevel">1</span>:</span> <span
+                    id="levelName">入門の迷宮</span></p>
             <p><span style="color: #00ffff;">スコア:</span> <span id="score">0</span></p>
             <p><span style="color: #00ffff;">残りデータ:</span> <span id="collectibles">2/2</span></p>
             <div class="status-bar" style="width: 100%;"></div>
         </div>
-        
+
         <!-- Top Right Panel - Weapons/Tools -->
         <div id="topRightPanel" class="ui-panel">
             <h3 class="glow-effect">装備システム</h3>
@@ -242,13 +260,13 @@
                 </div>
             </div>
         </div>
-        
+
         <!-- Mini Map Panel -->
         <div id="miniMapPanel" class="ui-panel">
             <h3 class="glow-effect">ナビゲーション</h3>
             <div id="miniMap"></div>
         </div>
-        
+
         <!-- Instructions -->
         <div id="instructions">
             <p>WASD: 移動 | マウス: 視点 | クリック: マウスロック | 1-8: ツール使用</p>
@@ -282,16 +300,16 @@
             goalPosition: { x: 4, z: 4 },
             mazeSize: 11
         };
-        
+
         // Level configurations
         const levelConfigs = {
-            1: { size: 11, collectibles: 2, startPos: {x: -4, z: -4}, goalPos: {x: 4, z: 4}, name: "入門の迷宮" },
-            2: { size: 15, collectibles: 3, startPos: {x: -6, z: -6}, goalPos: {x: 6, z: 6}, name: "中級の試練" },
-            3: { size: 19, collectibles: 4, startPos: {x: -8, z: -8}, goalPos: {x: 8, z: 8}, name: "上級の挑戦" },
-            4: { size: 23, collectibles: 5, startPos: {x: -10, z: -10}, goalPos: {x: 10, z: 10}, name: "マスターの道" },
-            5: { size: 27, collectibles: 6, startPos: {x: -12, z: -12}, goalPos: {x: 12, z: 12}, name: "究極の迷宮" }
+            1: { size: 11, collectibles: 2, startPos: { x: -4, z: -4 }, goalPos: { x: 4, z: 4 }, name: "入門の迷宮" },
+            2: { size: 15, collectibles: 3, startPos: { x: -6, z: -6 }, goalPos: { x: 6, z: 6 }, name: "中級の試練" },
+            3: { size: 19, collectibles: 4, startPos: { x: -8, z: -8 }, goalPos: { x: 8, z: 8 }, name: "上級の挑戦" },
+            4: { size: 23, collectibles: 5, startPos: { x: -10, z: -10 }, goalPos: { x: 10, z: 10 }, name: "マスターの道" },
+            5: { size: 27, collectibles: 6, startPos: { x: -12, z: -12 }, goalPos: { x: 12, z: 12 }, name: "究極の迷宮" }
         };
-        
+
         let keys = {};
         let particles = [];
         // Gamepad state
@@ -300,56 +318,56 @@
             connected: false,
             prevButtons: []
         };
-        
+
         // First-person camera controls
         let isMouseLocked = false;
         let yaw = 0;
         let pitch = 0;
         const mouseSpeed = 0.002;
-        
+
         // Initialize the game
         function init() {
             // Create scene
             scene = new THREE.Scene();
             scene.background = new THREE.Color(0x001122);
-            
+
             // Create first-person camera
             camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
             camera.position.set(-9, 1.6, -9);
             camera.rotation.order = 'YXZ';
-            
+
             // Create renderer
             const canvas = document.getElementById('gameCanvas');
             renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.shadowMap.enabled = true;
             renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-            
+
             // Add lighting
             setupLighting();
-            
+
             // Create player (persistent across levels)
             createPlayer();
-            
+
             // Add event listeners
             addEventListeners();
-            
+
             // Start game loop
             animate();
-            
+
             // Setup mini-map
             setupMiniMap();
 
             // Load initial level
             loadLevel(1);
         }
-        
-        
+
+
         function setupLighting() {
             // Ambient light for basic visibility
             const ambientLight = new THREE.AmbientLight(0x404040, 0.6);
             scene.add(ambientLight);
-            
+
             // Directional light
             const directionalLight = new THREE.DirectionalLight(0xffffff, 1.2);
             directionalLight.position.set(10, 20, 10);
@@ -357,17 +375,17 @@
             directionalLight.shadow.mapSize.width = 2048;
             directionalLight.shadow.mapSize.height = 2048;
             scene.add(directionalLight);
-            
+
             // Point lights for atmosphere
             const pointLight1 = new THREE.PointLight(0x00ffff, 1.5, 50);
             pointLight1.position.set(0, 3, 0);
             scene.add(pointLight1);
-            
+
             const pointLight2 = new THREE.PointLight(0x0080ff, 1, 40);
             pointLight2.position.set(-8, 3, -8);
             scene.add(pointLight2);
         }
-        
+
         function generateMaze() {
             mazeData = createMazeData(gameState.mazeSize);
 
@@ -377,7 +395,7 @@
             }
             mazeGroup = new THREE.Group();
             scene.add(mazeGroup);
-            
+
             // Create maze walls - solid wireframe style
             const wallMaterial = new THREE.MeshBasicMaterial({
                 color: 0x00ffff,
@@ -385,14 +403,14 @@
                 transparent: true,
                 opacity: 0.7
             });
-            
+
             const wireframeMaterial = new THREE.LineBasicMaterial({
                 color: 0x00ffff,
                 linewidth: 4
             });
-            
+
             const offset = -gameState.mazeSize / 2;
-            
+
             for (let x = 0; x < gameState.mazeSize; x++) {
                 for (let z = 0; z < gameState.mazeSize; z++) {
                     if (mazeData[x][z] === 1) {
@@ -403,7 +421,7 @@
                         wall.castShadow = true;
                         wall.receiveShadow = true;
                         mazeGroup.add(wall);
-                        
+
                         // Add wireframe edges
                         const edges = new THREE.EdgesGeometry(wallGeometry);
                         const wireframe = new THREE.LineSegments(edges, wireframeMaterial);
@@ -412,10 +430,10 @@
                     }
                 }
             }
-            
+
             // Create floor with grid pattern
             createCyberpunkFloor();
-            
+
             // Add collectibles
             addCollectibles(mazeData);
 
@@ -427,37 +445,37 @@
             addEnemies(mazeData);
 
         }
-        
+
         function createMazeData(size) {
             const maze = Array(size).fill().map(() => Array(size).fill(1));
-            
+
             // More random maze generation with multiple starting points
             function carvePath(x, z, visited = new Set()) {
                 const key = x + ',' + z;
                 if (visited.has(key)) return;
                 visited.add(key);
-                
+
                 // Carve current cell
                 maze[x][z] = 0;
-                
+
                 // Get valid directions with some randomness
                 const directions = [[0, 2], [2, 0], [0, -2], [-2, 0]];
-                
+
                 // Add diagonal directions occasionally for more complexity
                 if (Math.random() < 0.3) {
                     directions.push([2, 2], [-2, 2], [2, -2], [-2, -2]);
                 }
-                
+
                 // Shuffle directions randomly
                 for (let i = directions.length - 1; i > 0; i--) {
                     const j = Math.floor(Math.random() * (i + 1));
                     [directions[i], directions[j]] = [directions[j], directions[i]];
                 }
-                
+
                 for (const [dx, dz] of directions) {
                     const nx = x + dx;
                     const nz = z + dz;
-                    
+
                     if (nx >= 1 && nx < size - 1 && nz >= 1 && nz < size - 1 && maze[nx][nz] === 1) {
                         // Random chance to skip this path for more variety
                         if (Math.random() < 0.8) {
@@ -474,22 +492,22 @@
                     }
                 }
             }
-            
+
             // Start carving from multiple random points for more complexity
-            const startGridX = Math.floor((gameState.playerPosition.x + size/2));
-            const startGridZ = Math.floor((gameState.playerPosition.z + size/2));
-            const goalGridX = Math.floor((gameState.goalPosition.x + size/2));
-            const goalGridZ = Math.floor((gameState.goalPosition.z + size/2));
-            
+            const startGridX = Math.floor((gameState.playerPosition.x + size / 2));
+            const startGridZ = Math.floor((gameState.playerPosition.z + size / 2));
+            const goalGridX = Math.floor((gameState.goalPosition.x + size / 2));
+            const goalGridZ = Math.floor((gameState.goalPosition.z + size / 2));
+
             // Generate multiple starting points for maze generation
             const startingPoints = [];
-            
+
             // Always include player start position
             startingPoints.push({
                 x: startGridX % 2 === 0 ? startGridX + 1 : startGridX,
                 z: startGridZ % 2 === 0 ? startGridZ + 1 : startGridZ
             });
-            
+
             // Add random starting points for more maze complexity
             const numStartPoints = 3 + Math.floor(Math.random() * (gameState.level + 2));
             for (let i = 0; i < numStartPoints; i++) {
@@ -498,44 +516,44 @@
                 // Ensure odd coordinates for proper maze structure
                 const oddX = randomX % 2 === 0 ? randomX + 1 : randomX;
                 const oddZ = randomZ % 2 === 0 ? randomZ + 1 : randomZ;
-                startingPoints.push({x: oddX, z: oddZ});
+                startingPoints.push({ x: oddX, z: oddZ });
             }
-            
+
             // Carve paths from all starting points
             startingPoints.forEach(point => {
                 carvePath(point.x, point.z);
             });
-            
+
             // Create a winding path to goal using random walk
             function createRandomPathToGoal() {
                 let currentX = startGridX;
                 let currentZ = startGridZ;
                 const visited = new Set();
-                
+
                 while (Math.abs(currentX - goalGridX) > 2 || Math.abs(currentZ - goalGridZ) > 2) {
                     maze[currentX][currentZ] = 0;
-                    
+
                     const possibleMoves = [];
-                    
+
                     // Bias towards goal, but add randomness
                     if (currentX < goalGridX) possibleMoves.push([1, 0], [1, 0]); // Double chance
                     if (currentX > goalGridX) possibleMoves.push([-1, 0], [-1, 0]);
                     if (currentZ < goalGridZ) possibleMoves.push([0, 1], [0, 1]);
                     if (currentZ > goalGridZ) possibleMoves.push([0, -1], [0, -1]);
-                    
+
                     // Add some random moves for wandering
                     possibleMoves.push([1, 0], [-1, 0], [0, 1], [0, -1]);
                     possibleMoves.push([1, 1], [-1, 1], [1, -1], [-1, -1]); // Diagonals
-                    
+
                     const move = possibleMoves[Math.floor(Math.random() * possibleMoves.length)];
                     const newX = currentX + move[0];
                     const newZ = currentZ + move[1];
-                    
+
                     if (newX >= 1 && newX < size - 1 && newZ >= 1 && newZ < size - 1) {
                         currentX = newX;
                         currentZ = newZ;
                     }
-                    
+
                     // Prevent infinite loops
                     const key = currentX + ',' + currentZ;
                     if (visited.has(key)) {
@@ -544,10 +562,10 @@
                         currentZ += Math.sign(goalGridZ - currentZ);
                     }
                     visited.add(key);
-                    
+
                     if (visited.size > size * 2) break; // Safety limit
                 }
-                
+
                 // Final connection to goal
                 while (currentX !== goalGridX || currentZ !== goalGridZ) {
                     maze[currentX][currentZ] = 0;
@@ -555,9 +573,9 @@
                     else if (currentZ !== goalGridZ) currentZ += Math.sign(goalGridZ - currentZ);
                 }
             }
-            
+
             createRandomPathToGoal();
-            
+
             // Clear start area (3x3)
             for (let dx = -1; dx <= 1; dx++) {
                 for (let dz = -1; dz <= 1; dz++) {
@@ -568,7 +586,7 @@
                     }
                 }
             }
-            
+
             // Clear goal area (3x3)
             for (let dx = -1; dx <= 1; dx++) {
                 for (let dz = -1; dz <= 1; dz++) {
@@ -579,7 +597,7 @@
                     }
                 }
             }
-            
+
             // Add extra random passages for more complexity
             const extraPassages = 5 + Math.floor(Math.random() * (gameState.level * 3));
             for (let i = 0; i < extraPassages; i++) {
@@ -588,28 +606,28 @@
                     const randomZ = 1 + Math.floor(Math.random() * (size - 2));
                     const length = 2 + Math.floor(Math.random() * 4);
                     const direction = Math.floor(Math.random() * 4);
-                    
+
                     for (let j = 0; j < length; j++) {
                         let passageX = randomX;
                         let passageZ = randomZ;
-                        
-                        switch(direction) {
+
+                        switch (direction) {
                             case 0: passageX += j; break;
                             case 1: passageX -= j; break;
                             case 2: passageZ += j; break;
                             case 3: passageZ -= j; break;
                         }
-                        
+
                         if (passageX >= 1 && passageX < size - 1 && passageZ >= 1 && passageZ < size - 1) {
                             maze[passageX][passageZ] = 0;
                         }
                     }
                 }
             }
-            
+
             return maze;
         }
-        
+
         function createCyberpunkFloor() {
             // Main floor
             const floorGeometry = new THREE.PlaneGeometry(gameState.mazeSize, gameState.mazeSize);
@@ -617,31 +635,31 @@
                 color: 0x001122,
                 emissive: 0x000811
             });
-            
+
             const floor = new THREE.Mesh(floorGeometry, floorMaterial);
             floor.rotation.x = -Math.PI / 2;
             floor.position.set(0, 0, 0);
             floor.receiveShadow = true;
             if (mazeGroup) mazeGroup.add(floor);
-            
+
             // Grid lines
             const gridHelper = new THREE.GridHelper(gameState.mazeSize, gameState.mazeSize, 0x0080ff, 0x004080);
             gridHelper.position.set(0, 0.01, 0);
             if (mazeGroup) mazeGroup.add(gridHelper);
         }
-        
+
         function createPlayer() {
             const playerGeometry = new THREE.ConeGeometry(0.2, 0.5, 8);
             const playerMaterial = new THREE.MeshPhongMaterial({
                 color: 0x00ffff,
                 emissive: 0x004080
             });
-            
+
             player = new THREE.Mesh(playerGeometry, playerMaterial);
             player.position.set(gameState.playerPosition.x, 0.25, gameState.playerPosition.z);
             player.castShadow = true;
             scene.add(player);
-            
+
             // Add glow effect around player
             const glowGeometry = new THREE.RingGeometry(0.5, 0.7, 16);
             const glowMaterial = new THREE.MeshBasicMaterial({
@@ -649,34 +667,34 @@
                 transparent: true,
                 opacity: 0.3
             });
-            
+
             const glow = new THREE.Mesh(glowGeometry, glowMaterial);
             glow.rotation.x = -Math.PI / 2;
             glow.position.set(gameState.playerPosition.x, 0.01, gameState.playerPosition.z);
             scene.add(glow);
-            
+
             player.glow = glow;
         }
-        
+
         function addCollectibles(mazeData) {
             const collectiblePositions = [];
-            
+
             // Find valid positions for collectibles
             for (let x = 1; x < gameState.mazeSize - 1; x++) {
                 for (let z = 1; z < gameState.mazeSize - 1; z++) {
-                    if (mazeData[x][z] === 0 && 
+                    if (mazeData[x][z] === 0 &&
                         (x !== gameState.playerPosition.x || z !== gameState.playerPosition.z) &&
                         (x !== gameState.goalPosition.x || z !== gameState.goalPosition.z)) {
-                        collectiblePositions.push({x, z});
+                        collectiblePositions.push({ x, z });
                     }
                 }
             }
-            
+
             // Place collectibles
             for (let i = 0; i < gameState.totalCollectibles && i < collectiblePositions.length; i++) {
                 const pos = collectiblePositions[Math.floor(Math.random() * collectiblePositions.length)];
                 collectiblePositions.splice(collectiblePositions.indexOf(pos), 1);
-                
+
                 const collectibleGeometry = new THREE.OctahedronGeometry(0.2);
                 const collectibleMaterial = new THREE.MeshPhongMaterial({
                     color: 0x00ffff,
@@ -684,20 +702,20 @@
                     transparent: true,
                     opacity: 0.9
                 });
-                
+
                 const collectible = new THREE.Mesh(collectibleGeometry, collectibleMaterial);
                 collectible.position.set(pos.x, 0.5, pos.z);
                 collectible.userData = { type: 'collectible' };
                 if (mazeGroup) mazeGroup.add(collectible);
-                
+
                 // Add rotation animation
                 collectible.rotation.x = Math.random() * Math.PI;
                 collectible.rotation.y = Math.random() * Math.PI;
             }
         }
-        
-        
-        
+
+
+
         function addGoal() {
             // Create goal beacon
             const goalGeometry = new THREE.CylinderGeometry(0.3, 0.3, 2, 8);
@@ -707,12 +725,12 @@
                 transparent: true,
                 opacity: 0.9
             });
-            
+
             const goal = new THREE.Mesh(goalGeometry, goalMaterial);
             goal.position.set(gameState.goalPosition.x, 1, gameState.goalPosition.z);
             goal.userData = { type: 'goal' };
             if (mazeGroup) mazeGroup.add(goal);
-            
+
             // Add goal glow ring
             const ringGeometry = new THREE.RingGeometry(0.5, 0.8, 16);
             const ringMaterial = new THREE.MeshBasicMaterial({
@@ -720,12 +738,12 @@
                 transparent: true,
                 opacity: 0.5
             });
-            
+
             const ring = new THREE.Mesh(ringGeometry, ringMaterial);
             ring.rotation.x = -Math.PI / 2;
             ring.position.set(gameState.goalPosition.x, 0.01, gameState.goalPosition.z);
             if (mazeGroup) mazeGroup.add(ring);
-            
+
             goal.ring = ring;
         }
 
@@ -770,13 +788,13 @@
                 if (mazeGroup) mazeGroup.add(enemy);
             }
         }
-        
+
         function addEventListeners() {
             document.addEventListener('keydown', (event) => {
                 keys[event.code] = true;
-                
+
                 // Tool usage
-                switch(event.code) {
+                switch (event.code) {
                     case 'Digit1':
                         useTool('neon-scanner');
                         break;
@@ -803,11 +821,11 @@
                         break;
                 }
             });
-            
+
             document.addEventListener('keyup', (event) => {
                 keys[event.code] = false;
             });
-            
+
             // Mouse lock for first-person view
             const canvas = document.getElementById('gameCanvas');
             canvas.addEventListener('click', () => {
@@ -815,24 +833,24 @@
                     canvas.requestPointerLock();
                 }
             });
-            
+
             document.addEventListener('pointerlockchange', () => {
                 isMouseLocked = document.pointerLockElement === canvas;
             });
-            
+
             document.addEventListener('mousemove', (event) => {
                 if (isMouseLocked) {
                     yaw -= event.movementX * mouseSpeed;
                     pitch -= event.movementY * mouseSpeed;
-                    
+
                     // Limit pitch to prevent camera flipping
-                    pitch = Math.max(-Math.PI/2, Math.min(Math.PI/2, pitch));
-                    
+                    pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, pitch));
+
                     // Update camera rotation
                     camera.rotation.set(pitch, yaw, 0);
                 }
             });
-            
+
             window.addEventListener('resize', onWindowResize);
 
             // Gamepad connect/disconnect
@@ -840,7 +858,7 @@
                 gamepadState.index = e.gamepad.index;
                 gamepadState.connected = true;
                 gamepadState.prevButtons = (e.gamepad.buttons || []).map(b => !!b.pressed);
-                try { updateInstructionsForGamepad(true); } catch (_) {}
+                try { updateInstructionsForGamepad(true); } catch (_) { }
             });
             window.addEventListener('gamepaddisconnected', () => {
                 gamepadState.index = null;
@@ -848,7 +866,7 @@
                 gamepadState.prevButtons = [];
                 // Ensure movement keys are cleared when controller is removed
                 keys['KeyW'] = keys['KeyA'] = keys['KeyS'] = keys['KeyD'] = false;
-                try { updateInstructionsForGamepad(false); } catch (_) {}
+                try { updateInstructionsForGamepad(false); } catch (_) { }
             });
         }
 
@@ -918,7 +936,7 @@
             if (Math.abs(rx) > lookDZ) { yaw -= rx * lookSpeed; changedLook = true; }
             if (Math.abs(ry) > lookDZ) { pitch -= ry * lookSpeed; changedLook = true; }
             if (changedLook) {
-                pitch = Math.max(-Math.PI/2, Math.min(Math.PI/2, pitch));
+                pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, pitch));
                 camera.rotation.set(pitch, yaw, 0);
             }
 
@@ -940,21 +958,21 @@
             ];
             for (const [idx, tool] of map) {
                 if (justPressed(idx)) {
-                    try { useTool(tool); } catch (_) {}
+                    try { useTool(tool); } catch (_) { }
                 }
             }
 
             // Update previous buttons snapshot
             gamepadState.prevButtons = buttons.map(b => !!b.pressed);
         }
-        
+
         function useTool(toolName) {
             if (gameState.tools[toolName] > 0) {
                 gameState.tools[toolName]--;
                 document.getElementById(toolName).textContent = gameState.tools[toolName];
-                
+
                 // Tool effects
-                switch(toolName) {
+                switch (toolName) {
                     case 'neon-scanner':
                         createScannerEffect();
                         break;
@@ -980,13 +998,13 @@
                         createDrillEffect();
                         break;
                 }
-                
+
                 // Add score
                 gameState.score += 50;
                 updateUI();
             }
         }
-        
+
         function createScannerEffect() {
             // Create scanning wave effect
             const waveGeometry = new THREE.RingGeometry(0.1, 5, 32);
@@ -995,19 +1013,19 @@
                 transparent: true,
                 opacity: 0.5
             });
-            
+
             const wave = new THREE.Mesh(waveGeometry, waveMaterial);
             wave.position.copy(player.position);
             wave.rotation.x = -Math.PI / 2;
             scene.add(wave);
-            
+
             // Animate wave expansion
             let scale = 0;
             const animateWave = () => {
                 scale += 0.1;
                 wave.scale.set(scale, scale, 1);
                 waveMaterial.opacity = Math.max(0, 0.5 - scale * 0.1);
-                
+
                 if (scale < 5) {
                     requestAnimationFrame(animateWave);
                 } else {
@@ -1016,7 +1034,7 @@
             };
             animateWave();
         }
-        
+
         function createCompassEffect() {
             // Show direction to goal
             const direction = new THREE.Vector3(
@@ -1024,11 +1042,11 @@
                 0,
                 gameState.goalPosition.z - gameState.playerPosition.z
             ).normalize();
-            
+
             const arrowGeometry = new THREE.ConeGeometry(0.1, 0.5, 8);
             const arrowMaterial = new THREE.MeshBasicMaterial({ color: 0x00ffff });
             const arrow = new THREE.Mesh(arrowGeometry, arrowMaterial);
-            
+
             arrow.position.copy(player.position);
             arrow.position.y += 1;
             arrow.lookAt(
@@ -1037,21 +1055,21 @@
                 player.position.z + direction.z
             );
             arrow.rotateX(Math.PI / 2);
-            
+
             scene.add(arrow);
-            
+
             // Remove after 3 seconds
             setTimeout(() => {
                 scene.remove(arrow);
             }, 3000);
         }
-        
+
         function createMapperEffect() {
             // Temporarily show more of the mini-map
             updateMiniMap(true);
             setTimeout(() => updateMiniMap(false), 5000);
         }
-        
+
         function createBoosterEffect() {
             // Increase movement speed temporarily
             player.material.emissive.setHex(0x00ffff);
@@ -1061,7 +1079,7 @@
                 gameState.boosterActive = false;
             }, 5000);
         }
-        
+
         function createSwordEffect() {
             // Create sword slash effect and break walls
             const swordGeometry = new THREE.PlaneGeometry(2, 0.1);
@@ -1070,22 +1088,22 @@
                 transparent: true,
                 opacity: 0.8
             });
-            
+
             const sword = new THREE.Mesh(swordGeometry, swordMaterial);
             sword.position.copy(player.position);
             sword.position.y += 0.5;
-            
+
             // Get player facing direction
             const direction = new THREE.Vector3();
             camera.getWorldDirection(direction);
             sword.lookAt(player.position.x + direction.x, sword.position.y, player.position.z + direction.z);
-            
+
             scene.add(sword);
-            
+
             // Check for breakable walls in front of player
             const frontX = Math.round(player.position.x + direction.x);
             const frontZ = Math.round(player.position.z + direction.z);
-            
+
             // Find and remove wall at that position
             if (mazeGroup) {
                 mazeGroup.traverse((object) => {
@@ -1098,14 +1116,14 @@
                     }
                 });
             }
-            
+
             // Animate sword
             let rotation = 0;
             const animateSword = () => {
                 rotation += 0.2;
                 sword.rotateZ(0.2);
                 swordMaterial.opacity -= 0.05;
-                
+
                 if (swordMaterial.opacity > 0) {
                     requestAnimationFrame(animateSword);
                 } else {
@@ -1114,7 +1132,7 @@
             };
             animateSword();
         }
-        
+
         function createWallBreakEffect(position) {
             // Create debris particles
             for (let i = 0; i < 30; i++) {
@@ -1124,22 +1142,22 @@
                     transparent: true,
                     opacity: 1
                 });
-                
+
                 const debris = new THREE.Mesh(debrisGeometry, debrisMaterial);
                 debris.position.copy(position);
-                
+
                 const velocity = new THREE.Vector3(
                     (Math.random() - 0.5) * 0.3,
                     Math.random() * 0.3,
                     (Math.random() - 0.5) * 0.3
                 );
-                
+
                 debris.userData = { velocity, life: 2.0 };
                 particles.push(debris);
                 scene.add(debris);
             }
         }
-        
+
         function createShieldEffect() {
             // Create protective shield around player
             const shieldGeometry = new THREE.SphereGeometry(1, 16, 8);
@@ -1149,20 +1167,20 @@
                 opacity: 0.2,
                 wireframe: true
             });
-            
+
             const shield = new THREE.Mesh(shieldGeometry, shieldMaterial);
             shield.position.copy(player.position);
             scene.add(shield);
-            
+
             gameState.shieldActive = true;
-            
+
             // Animate shield
             let time = 0;
             const animateShield = () => {
                 time += 0.1;
                 shield.rotation.y += 0.02;
                 shield.material.opacity = 0.2 + Math.sin(time) * 0.1;
-                
+
                 if (time < 50) {
                     requestAnimationFrame(animateShield);
                 } else {
@@ -1172,7 +1190,7 @@
             };
             animateShield();
         }
-        
+
         function createKeyEffect() {
             // Create key visualization and unlock special areas
             const keyGeometry = new THREE.CylinderGeometry(0.05, 0.05, 0.3, 8);
@@ -1180,12 +1198,12 @@
                 color: 0xffff00,
                 emissive: 0x444400
             });
-            
+
             const key = new THREE.Mesh(keyGeometry, keyMaterial);
             key.position.copy(player.position);
             key.position.y += 1;
             scene.add(key);
-            
+
             // Spin and fade the key
             let spin = 0;
             const animateKey = () => {
@@ -1193,7 +1211,7 @@
                 key.rotation.y += 0.1;
                 key.position.y += 0.02;
                 keyMaterial.opacity = Math.max(0, 1 - spin * 0.02);
-                
+
                 if (spin < 50) {
                     requestAnimationFrame(animateKey);
                 } else {
@@ -1201,11 +1219,11 @@
                 }
             };
             animateKey();
-            
+
             // Unlock special doors (for future expansion)
             gameState.hasKey = true;
         }
-        
+
         function createDrillEffect() {
             // Create drilling effect and make shortcuts
             const drillGeometry = new THREE.ConeGeometry(0.1, 0.5, 8);
@@ -1213,18 +1231,18 @@
                 color: 0xff8800,
                 emissive: 0x442200
             });
-            
+
             const drill = new THREE.Mesh(drillGeometry, drillMaterial);
             drill.position.copy(player.position);
             drill.position.y += 0.5;
-            
+
             // Get direction player is facing
             const direction = new THREE.Vector3();
             camera.getWorldDirection(direction);
             drill.lookAt(player.position.x + direction.x, drill.position.y, player.position.z + direction.z);
-            
+
             scene.add(drill);
-            
+
             // Create sparks effect
             for (let i = 0; i < 50; i++) {
                 const sparkGeometry = new THREE.SphereGeometry(0.01);
@@ -1233,31 +1251,31 @@
                     transparent: true,
                     opacity: 1
                 });
-                
+
                 const spark = new THREE.Mesh(sparkGeometry, sparkMaterial);
                 spark.position.copy(drill.position);
-                
+
                 const sparkVelocity = new THREE.Vector3(
                     (Math.random() - 0.5) * 0.1,
                     (Math.random() - 0.5) * 0.1,
                     (Math.random() - 0.5) * 0.1
                 );
-                
+
                 spark.userData = { velocity: sparkVelocity, life: 1.0 };
                 particles.push(spark);
                 scene.add(spark);
             }
-            
+
             // Remove drill after animation
             setTimeout(() => {
                 scene.remove(drill);
             }, 2000);
-            
+
             // Create shortcut path (remove walls in a line)
             for (let i = 1; i <= 3; i++) {
                 const targetX = Math.round(player.position.x + direction.x * i);
                 const targetZ = Math.round(player.position.z + direction.z * i);
-                
+
                 if (mazeGroup) {
                     mazeGroup.traverse((object) => {
                         if (object.type === 'Mesh' && object.geometry && object.geometry.type === 'BoxGeometry') {
@@ -1269,23 +1287,23 @@
                 }
             }
         }
-        
+
         function isValidPosition(x, z) {
             const offset = gameState.mazeSize / 2;
             const playerRadius = 0.4;
             const safetyMargin = 0.1;
-            
+
             // Check boundaries with margin
             const worldX = x + offset;
             const worldZ = z + offset;
-            
-            if (worldX < playerRadius + safetyMargin || 
+
+            if (worldX < playerRadius + safetyMargin ||
                 worldX > gameState.mazeSize - playerRadius - safetyMargin ||
-                worldZ < playerRadius + safetyMargin || 
+                worldZ < playerRadius + safetyMargin ||
                 worldZ > gameState.mazeSize - playerRadius - safetyMargin) {
                 return false;
             }
-            
+
             // Check a grid of points around the player (more comprehensive)
             const checkResolution = 0.1;
             for (let dx = -playerRadius; dx <= playerRadius; dx += checkResolution) {
@@ -1294,16 +1312,16 @@
                     if (dx * dx + dz * dz <= playerRadius * playerRadius) {
                         const checkX = x + dx;
                         const checkZ = z + dz;
-                        
+
                         const gridX = Math.floor(checkX + offset);
                         const gridZ = Math.floor(checkZ + offset);
-                        
+
                         // Check boundaries
-                        if (gridX < 0 || gridX >= gameState.mazeSize || 
+                        if (gridX < 0 || gridX >= gameState.mazeSize ||
                             gridZ < 0 || gridZ >= gameState.mazeSize) {
                             return false;
                         }
-                        
+
                         // Check if this point is in a wall
                         if (mazeData[gridX] && mazeData[gridX][gridZ] === 1) {
                             return false;
@@ -1311,14 +1329,14 @@
                     }
                 }
             }
-            
+
             return true;
         }
-        
-        
+
+
         function gameOver() {
             gameState.isGameOver = true;
-            
+
             // Create dramatic game over effect
             const overlay = document.createElement('div');
             overlay.id = 'gameOverOverlay';
@@ -1336,7 +1354,7 @@
             overlay.style.fontFamily = 'Orbitron, monospace';
             overlay.style.color = '#ffffff';
             overlay.style.textAlign = 'center';
-            
+
             overlay.innerHTML = `
                 <h1 style="font-size: 4rem; margin-bottom: 2rem; text-shadow: 0 0 20px #ff0000; animation: pulse 1s infinite;">GAME OVER</h1>
                 <h2 style="font-size: 2rem; margin-bottom: 1rem; color: #ffcccc;">敵に捕まってしまいました！</h2>
@@ -1354,7 +1372,7 @@
                     box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
                 ">再スタート</button>
             `;
-            
+
             // Add pulse animation
             const style = document.createElement('style');
             style.textContent = `
@@ -1364,16 +1382,16 @@
                 }
             `;
             document.head.appendChild(style);
-            
+
             document.body.appendChild(overlay);
-            
+
             // Restart functionality
             document.getElementById('restartBtn').addEventListener('click', () => {
                 document.body.removeChild(overlay);
                 document.head.removeChild(style);
                 restartGame();
             });
-            
+
             // Create dramatic screen shake effect
             let shakeCount = 0;
             const shake = () => {
@@ -1386,7 +1404,7 @@
             };
             shake();
         }
-        
+
         function restartGame() {
             // Reset game state and reload current level
             gameState.isGameOver = false;
@@ -1394,24 +1412,24 @@
             loadLevel(gameState.level || 1);
             updateUI();
         }
-        
+
         function handleMovement() {
             if (gameState.isGameOver || gameState.levelComplete) return;
             const moveSpeed = gameState.boosterActive ? 0.15 : 0.08;
             let newX = gameState.playerPosition.x;
             let newZ = gameState.playerPosition.z;
-            
+
             // Get forward and right vectors from camera rotation
             const forward = new THREE.Vector3();
             const right = new THREE.Vector3();
-            
+
             camera.getWorldDirection(forward);
             forward.y = 0;
             forward.normalize();
-            
+
             right.crossVectors(forward, new THREE.Vector3(0, 1, 0));
             right.normalize();
-            
+
             // First-person movement based on camera direction - more cautious approach
             if (keys['KeyW'] || keys['ArrowUp']) {
                 const testX = newX + forward.x * moveSpeed;
@@ -1460,13 +1478,13 @@
                     else if (isValidPosition(newX, testZ)) newZ = testZ;
                 }
             }
-            
+
             // Final safety check before updating position
             if (!isValidPosition(newX, newZ)) {
                 // If the new position is invalid, don't move at all
                 newX = gameState.playerPosition.x;
                 newZ = gameState.playerPosition.z;
-                
+
                 // Emergency safety check: if current position is also invalid, reset to start
                 if (!isValidPosition(newX, newZ)) {
                     newX = -9;
@@ -1486,28 +1504,28 @@
                     }
                 }
             }
-            
+
             // Update player position only if it's confirmed safe
             gameState.playerPosition.x = newX;
             gameState.playerPosition.z = newZ;
-            
+
             // Update camera position (eye level)
             camera.position.x = newX;
             camera.position.y = 1.6;
             camera.position.z = newZ;
-            
+
             // Update player object position (for mini-map and interactions)
             player.position.x = newX;
             player.position.z = newZ;
             player.glow.position.x = newX;
             player.glow.position.z = newZ;
-            
+
             // Check for collectibles
             checkCollectibles();
-            
+
             // Check for goal
             checkGoal();
-            
+
             // Update mini-map
             updateMiniMap();
         }
@@ -1608,7 +1626,7 @@
                 }
             });
         }
-        
+
         function checkCollectibles() {
             if (mazeGroup) {
                 const toRemove = [];
@@ -1627,33 +1645,33 @@
                 toRemove.forEach(obj => obj.parent && obj.parent.remove(obj));
             }
         }
-        
+
         function checkGoal() {
             const goalDistance = Math.sqrt(
                 Math.pow(gameState.playerPosition.x - gameState.goalPosition.x, 2) +
                 Math.pow(gameState.playerPosition.z - gameState.goalPosition.z, 2)
             );
-            
+
             if (goalDistance < 0.8 && !gameState.levelComplete) {
                 // Player reached the goal
                 gameState.levelComplete = true;
                 gameState.score += 1000;
                 updateUI();
-                
+
                 // Create victory effect
                 createVictoryEffect();
-                
+
                 // Show level complete message
                 setTimeout(() => {
                     showLevelComplete();
                 }, 500);
             }
         }
-        
+
         function showLevelComplete() {
             const config = levelConfigs[gameState.level];
             const isLastLevel = !levelConfigs[gameState.level + 1];
-            
+
             const overlay = document.createElement('div');
             overlay.id = 'levelCompleteOverlay';
             overlay.style.position = 'fixed';
@@ -1670,10 +1688,10 @@
             overlay.style.fontFamily = 'Orbitron, monospace';
             overlay.style.color = '#000';
             overlay.style.textAlign = 'center';
-            
+
             const nextLevelText = isLastLevel ? '全レベルクリア！' : `レベル${gameState.level + 1}へ進む`;
             const buttonText = isLastLevel ? '最初からプレイ' : '次のレベル';
-            
+
             overlay.innerHTML = `
                 <h1 style="font-size: 3rem; margin-bottom: 1rem; text-shadow: 0 0 20px #00ffff;">レベル${gameState.level}クリア！</h1>
                 <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">${config.name}</h2>
@@ -1692,9 +1710,9 @@
                     box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
                 ">${buttonText}</button>
             `;
-            
+
             document.body.appendChild(overlay);
-            
+
             document.getElementById('nextLevelBtn').addEventListener('click', () => {
                 document.body.removeChild(overlay);
                 if (isLastLevel) {
@@ -1705,7 +1723,7 @@
                 }
             });
         }
-        
+
         function createVictoryEffect() {
             // Create massive particle explosion
             for (let i = 0; i < 100; i++) {
@@ -1715,26 +1733,26 @@
                     transparent: true,
                     opacity: 1
                 });
-                
+
                 const particle = new THREE.Mesh(particleGeometry, particleMaterial);
                 particle.position.set(
                     gameState.goalPosition.x,
                     1,
                     gameState.goalPosition.z
                 );
-                
+
                 const velocity = new THREE.Vector3(
                     (Math.random() - 0.5) * 0.5,
                     Math.random() * 0.5,
                     (Math.random() - 0.5) * 0.5
                 );
-                
+
                 particle.userData = { velocity, life: 3.0 };
                 particles.push(particle);
                 scene.add(particle);
             }
         }
-        
+
         function createCollectionEffect(position) {
             for (let i = 0; i < 20; i++) {
                 const particleGeometry = new THREE.SphereGeometry(0.02);
@@ -1743,47 +1761,47 @@
                     transparent: true,
                     opacity: 1
                 });
-                
+
                 const particle = new THREE.Mesh(particleGeometry, particleMaterial);
                 particle.position.copy(position);
-                
+
                 const velocity = new THREE.Vector3(
                     (Math.random() - 0.5) * 0.2,
                     Math.random() * 0.2,
                     (Math.random() - 0.5) * 0.2
                 );
-                
+
                 particle.userData = { velocity, life: 1.0 };
                 particles.push(particle);
                 scene.add(particle);
             }
         }
-        
+
         function updateParticles() {
             particles.forEach((particle, index) => {
                 particle.userData.life -= 0.02;
                 particle.userData.velocity.y -= 0.005;
-                
+
                 particle.position.add(particle.userData.velocity);
                 particle.material.opacity = particle.userData.life;
-                
+
                 if (particle.userData.life <= 0) {
                     scene.remove(particle);
                     particles.splice(index, 1);
                 }
             });
         }
-        
+
         function setupMiniMap() {
             updateMiniMap();
         }
-        
+
         function updateMiniMap(enhanced = false) {
             const miniMap = document.getElementById('miniMap');
             miniMap.innerHTML = '';
-            
+
             const scale = 170 / gameState.mazeSize;
-            
+
             // Create canvas for drawing the maze
             const canvas = document.createElement('canvas');
             canvas.width = 170;
@@ -1792,30 +1810,30 @@
             canvas.style.top = '0';
             canvas.style.left = '0';
             miniMap.appendChild(canvas);
-            
+
             const ctx = canvas.getContext('2d');
-            
+
             // Draw maze walls
             ctx.strokeStyle = '#ff00ff';
             ctx.lineWidth = 1;
             ctx.globalAlpha = 0.8;
-            
+
             for (let x = 0; x < gameState.mazeSize; x++) {
                 for (let z = 0; z < gameState.mazeSize; z++) {
                     if (mazeData[x] && mazeData[x][z] === 1) {
                         const pixelX = x * scale;
                         const pixelZ = z * scale;
-                        
+
                         ctx.strokeRect(pixelX, pixelZ, scale, scale);
                     }
                 }
             }
-            
+
             // Draw outer border
             ctx.strokeStyle = '#ff00ff';
             ctx.lineWidth = 2;
             ctx.strokeRect(0, 0, 170, 170);
-            
+
             // Player dot
             const playerDot = document.createElement('div');
             playerDot.style.position = 'absolute';
@@ -1823,12 +1841,12 @@
             playerDot.style.height = '6px';
             playerDot.style.backgroundColor = '#00ffff';
             playerDot.style.borderRadius = '50%';
-            playerDot.style.left = ((gameState.playerPosition.x + gameState.mazeSize/2) * scale - 3) + 'px';
-            playerDot.style.top = ((gameState.playerPosition.z + gameState.mazeSize/2) * scale - 3) + 'px';
+            playerDot.style.left = ((gameState.playerPosition.x + gameState.mazeSize / 2) * scale - 3) + 'px';
+            playerDot.style.top = ((gameState.playerPosition.z + gameState.mazeSize / 2) * scale - 3) + 'px';
             playerDot.style.boxShadow = '0 0 10px #00ffff';
             playerDot.style.zIndex = '10';
             miniMap.appendChild(playerDot);
-            
+
             // Collectible dots
             if (mazeGroup) {
                 mazeGroup.traverse((object) => {
@@ -1839,8 +1857,8 @@
                         collectibleDot.style.height = '4px';
                         collectibleDot.style.backgroundColor = '#ffff00';
                         collectibleDot.style.borderRadius = '50%';
-                        collectibleDot.style.left = ((object.position.x + gameState.mazeSize/2) * scale - 2) + 'px';
-                        collectibleDot.style.top = ((object.position.z + gameState.mazeSize/2) * scale - 2) + 'px';
+                        collectibleDot.style.left = ((object.position.x + gameState.mazeSize / 2) * scale - 2) + 'px';
+                        collectibleDot.style.top = ((object.position.z + gameState.mazeSize / 2) * scale - 2) + 'px';
                         collectibleDot.style.boxShadow = '0 0 8px #ffff00';
                         collectibleDot.style.zIndex = '9';
                         miniMap.appendChild(collectibleDot);
@@ -1858,15 +1876,15 @@
                         enemyDot.style.height = '6px';
                         enemyDot.style.backgroundColor = '#ff3333';
                         enemyDot.style.borderRadius = '50%';
-                        enemyDot.style.left = ((object.position.x + gameState.mazeSize/2) * scale - 3) + 'px';
-                        enemyDot.style.top = ((object.position.z + gameState.mazeSize/2) * scale - 3) + 'px';
+                        enemyDot.style.left = ((object.position.x + gameState.mazeSize / 2) * scale - 3) + 'px';
+                        enemyDot.style.top = ((object.position.z + gameState.mazeSize / 2) * scale - 3) + 'px';
                         enemyDot.style.boxShadow = '0 0 8px #ff3333';
                         enemyDot.style.zIndex = '9';
                         miniMap.appendChild(enemyDot);
                     }
                 });
             }
-            
+
             // Goal dot
             const goalDot = document.createElement('div');
             goalDot.style.position = 'absolute';
@@ -1874,23 +1892,23 @@
             goalDot.style.height = '8px';
             goalDot.style.backgroundColor = '#00ff00';
             goalDot.style.borderRadius = '50%';
-            goalDot.style.left = ((gameState.goalPosition.x + gameState.mazeSize/2) * scale - 4) + 'px';
-            goalDot.style.top = ((gameState.goalPosition.z + gameState.mazeSize/2) * scale - 4) + 'px';
+            goalDot.style.left = ((gameState.goalPosition.x + gameState.mazeSize / 2) * scale - 4) + 'px';
+            goalDot.style.top = ((gameState.goalPosition.z + gameState.mazeSize / 2) * scale - 4) + 'px';
             goalDot.style.border = '1px solid #00ffff';
             goalDot.style.boxShadow = '0 0 10px #00ff00';
             goalDot.style.zIndex = '10';
             miniMap.appendChild(goalDot);
         }
-        
+
         function updateUI() {
             const config = levelConfigs[gameState.level];
             document.getElementById('currentLevel').textContent = gameState.level;
             document.getElementById('levelName').textContent = config ? config.name : 'Unknown';
             document.getElementById('score').textContent = gameState.score;
-            document.getElementById('collectibles').textContent = 
+            document.getElementById('collectibles').textContent =
                 `${gameState.collectibles}/${gameState.totalCollectibles}`;
         }
-        
+
         function animate() {
             requestAnimationFrame(animate);
 
@@ -1900,7 +1918,7 @@
             handleMovement();
             updateEnemies();
             updateParticles();
-            
+
             // Animate objects
             if (mazeGroup) {
                 mazeGroup.traverse((object) => {
@@ -1920,16 +1938,16 @@
                     }
                 });
             }
-            
+
             renderer.render(scene, camera);
         }
-        
+
         function onWindowResize() {
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
         }
-        
+
         // Level management functions
         function loadLevel(levelNum) {
             const config = levelConfigs[levelNum];
@@ -1938,7 +1956,7 @@
                 showGameComplete();
                 return;
             }
-            
+
             gameState.level = levelNum;
             gameState.mazeSize = config.size;
             gameState.collectibles = config.collectibles;
@@ -1946,20 +1964,20 @@
             gameState.playerPosition = { ...config.startPos };
             gameState.goalPosition = { ...config.goalPos };
             gameState.levelComplete = false;
-            
+
             // Clear existing maze
             clearScene();
-            
+
             // Generate new maze
             generateMaze();
-            
+
             // Reset player position
             resetPlayerPosition();
-            
+
             // Update UI
             updateUI();
         }
-        
+
         function clearScene() {
             // Remove level-only objects
             if (mazeGroup) {
@@ -1979,14 +1997,14 @@
                 particles = [];
             }
         }
-        
+
         function resetPlayerPosition() {
             const config = levelConfigs[gameState.level];
             camera.position.set(config.startPos.x, 1.6, config.startPos.z);
             camera.rotation.set(0, 0, 0);
             yaw = 0;
             pitch = 0;
-            
+
             if (player) {
                 player.position.set(config.startPos.x, 0.25, config.startPos.z);
                 if (player.glow) {
@@ -1994,7 +2012,7 @@
                 }
             }
         }
-        
+
         function nextLevel() {
             const nextLevelNum = gameState.level + 1;
             if (levelConfigs[nextLevelNum]) {
@@ -2005,7 +2023,7 @@
                 showGameComplete();
             }
         }
-        
+
         function showGameComplete() {
             const overlay = document.createElement('div');
             overlay.id = 'gameCompleteOverlay';
@@ -2023,7 +2041,7 @@
             overlay.style.fontFamily = 'Orbitron, monospace';
             overlay.style.color = '#000';
             overlay.style.textAlign = 'center';
-            
+
             overlay.innerHTML = `
                 <h1 style="font-size: 4rem; margin-bottom: 2rem; text-shadow: 0 0 20px #00ffff;">おめでとうございます！</h1>
                 <h2 style="font-size: 2rem; margin-bottom: 1rem;">全レベルクリア！</h2>
@@ -2041,16 +2059,16 @@
                     box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
                 ">最初からプレイ</button>
             `;
-            
+
             document.body.appendChild(overlay);
-            
+
             document.getElementById('restartGameBtn').addEventListener('click', () => {
                 document.body.removeChild(overlay);
                 gameState.score = 0;
                 loadLevel(1);
             });
         }
-        
+
         // Wait for user to choose input method before initializing
         const startOverlay = document.getElementById('startOverlay');
         const startKeyboard = document.getElementById('startKeyboard');
@@ -2082,5 +2100,7 @@
             init();
         }
     </script>
+    <script src="https://api.counterapi.dev/v1/nagi_vercel_stats/3-dmeiro_vercel_app/up"></script>
 </body>
+
 </html>
